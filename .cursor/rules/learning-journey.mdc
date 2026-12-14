@@ -1,0 +1,21 @@
+---
+description: One approved Saylo learning step at a time
+alwaysApply: true
+---
+
+# Saylo learning journey
+
+Work from `docs/learning/progress.md`. Read `.cursor/skills/voice-learning/SKILL.md` before explaining or changing a milestone.
+
+- One small step at a time. Milestone 1 Step 1 is a WAV file in and text out. The microphone is Step 2, after Step 1 is tested, documented, and approved.
+- Explain the step, show one diagram and one example, then wait. Do not edit code until the user approves.
+- Do not start the next step, milestone, or `PLAN.md` feature without approval.
+- Test the behavior you claim. Write the learning doc only for what ran.
+- Keep the change small. No extra frameworks, provider layers, or future-milestone code.
+- Do not write all learning docs ahead of time.
+- After a step works, show the command, update the tracker, and ask before continuing.
+
+```text
+Bad: add Parakeet, the microphone, Kokoro, and an LLM in one pass.
+Good: explain WAV → Parakeet → text, wait, then build only that.
+```

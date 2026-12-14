@@ -1,30 +1,38 @@
-# AGENTS.md
+# Saylo
 
-Instructions for AI coding agents and humans working on `voice-agent-harness`.
+**Saylo** is a local-first, modular AI voice assistant, built as a hands-on engineering learning project.
 
-## Project goal
+Tagline: Your voice. Your AI. Your Saylo.
 
-A small, local, streaming voice-agent / call-center harness for learning:
+```text
+Microphone → STT → LLM → TTS → Speaker
+```
 
-`Mic + Silero VAD -> Parakeet STT -> LLM (echo / API / CLI) -> Kokoro TTS streaming -> Speaker playback with barge-in`
+Speech-to-text is Parakeet through `transcribe-cpp`. Text-to-speech is the existing Kokoro HTTP server. The LLM provider stays configurable. Prefer local processing where practical. CPU is the baseline. Do not edit `~/projects/read-me-kokoro`, and do not add PyTorch.
 
-It reuses the local models already installed on this machine (Handy's Parakeet GGUF + Silero VAD GGUF, and `read-me-kokoro` over HTTP on `http://127.0.0.1:8880`) without modifying `~/projects/read-me-kokoro`.
+The product name is Saylo. The Python package is still `voice_agent`, and the current command is still `voice-agent`. Do not rename those as a branding change.
 
-## Working rules
+## Milestones
 
-1. **Follow `PLAN.md` one step at a time.** Finish, test, commit, then stop and report before starting the next step.
-2. **Never break or edit `~/projects/read-me-kokoro`.** Talk to Kokoro strictly via its HTTP API (`http://127.0.0.1:8880`).
-3. **No PyTorch.** Keep inference on GGML (`transcribe-cpp`) and ONNX Runtime (via Kokoro server, or `onnxruntime` / `sherpa-onnx` only if `transcribe-cpp` fails).
-4. **Never write audio to disk** in the runtime pipeline. All PCM flows through memory queues and streams.
-5. **Test every step** with `uv run pytest` (pure logic / mocked streams) plus a real hardware or server smoke test where noted in `PLAN.md`.
-6. **Conventional Commits** (`feat:`, `fix:`, `refactor:`, `docs:`, `test:`, `chore:`), one logical change per commit.
-7. **Never commit** `.venv/`, `.env`, API keys, audio files, or model weights.
-8. **Update `docs/learning-notes.md`** with one plain-English sentence per new concept at the end of each step.
+1. Speech-to-text. Step 1: WAV file to text. Step 2: microphone to the same transcriber.
+2. Text-to-speech.
+3. LLM integration, separate from audio.
+4. Connect STT, LLM, and TTS.
+5. A minimal interface.
+6. Conversation behavior: history, listening, VAD, latency, barge-in.
+7. Later options: more providers, RAG, MCP, tools.
 
-## Checkpoint format
+`PLAN.md` is the later architecture reference. Follow `docs/learning/progress.md` for what to build now.
 
-At the end of each step:
-- Done (what was built and which files changed)
-- How to verify it yourself (exact command)
-- Concept learned (one sentence, also added to `docs/learning-notes.md`)
-- Next step
+## Where the instructions live
+
+- Mentor skill: `.cursor/skills/voice-learning/SKILL.md`
+- Always-on rule: `.cursor/rules/learning-journey.mdc`
+- Slash command: `/start-milestone` (`.cursor/skills/start-milestone/SKILL.md`)
+- Progress tracker: `docs/learning/progress.md`
+- Learning writeups: `docs/learning/` — create each file only after that step has been tested
+- Short concept notes: `docs/learning-notes.md`
+
+## Guardrails
+
+Explain a step and wait for approval before coding. Test what you claim. Do not commit `.venv/`, `.env`, API keys, audio, or model weights. Commit only when asked.

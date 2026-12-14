@@ -1,7 +1,7 @@
 [project]
-name = "voice-agent-harness"
+name = "saylo"
 version = "0.1.0"
-description = "Local streaming voice-agent harness (Silero VAD + Parakeet STT + LLM + Kokoro TTS with barge-in)"
+description = "A modular, local-first AI voice assistant built with Parakeet, Kokoro, and LLMs."
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 dependencies = []

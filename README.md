@@ -1,33 +1,46 @@
-# Voice Agent Harness
+# Saylo — A Local-First AI Voice Assistant
 
-A small, local, streaming voice-agent / call-center harness for learning real-time audio pipelines, turn detection, and barge-in.
+A modular, local-first AI voice assistant built with Parakeet, Kokoro, and LLMs. Built one milestone at a time, with a focus on understanding voice engineering from the fundamentals.
+
+Your voice. Your AI. Your Saylo.
+
+Saylo lets you speak naturally and hear a spoken reply.
 
 ```text
-Mic (16 kHz) -> Silero VAD -> Parakeet STT -> LLM stream -> Sentence chunker -> Kokoro TTS (24 kHz PCM) -> Speaker
-                    |                                                                                       |
-                    +----------------------- barge-in (speech onset cancels LLM + TTS + speaker) -----------+
+Microphone → speech-to-text → LLM → text-to-speech → speaker
 ```
 
-## Existing local resources reused
+## Purpose
 
-- **TTS:** [`read-me-kokoro`](../read-me-kokoro) HTTP server at `http://127.0.0.1:8880` (24 kHz raw PCM streaming + disconnect cancellation).
-- **STT:** Parakeet GGUF (`parakeet-unified-en-0.6b-Q8_0.gguf`) via `transcribe-cpp` (`libtranscribe.so.0.6`).
-- **VAD:** Silero VAD GGUF (`/usr/lib/Handy/resources/models/silero-vad-v6.2-F32.gguf`).
+Saylo is the assistant, and it is also a learning project. Each step should make the data flow understandable: what the piece is, why it is there, and how to tell when it failed.
 
-## Prerequisites
+## Current scope
 
-Start the Kokoro TTS server from `~/projects/read-me-kokoro`:
+Milestone 1, Step 1 is not started. A WAV file will go in, and Parakeet will print the words. The microphone is Step 2, after that.
 
-```bash
-cd ~/projects/read-me-kokoro
-./kokoro-reader start --engine lite
-```
+The program does not transcribe, talk, or call an LLM yet. Progress is in [docs/learning/progress.md](docs/learning/progress.md).
 
-## Quick start (once built via `PLAN.md`)
+## Technology preferences
+
+- Speech-to-text: Parakeet
+- Text-to-speech: Kokoro
+- LLM: configurable, starting with one working provider
+- Execution: local where practical
+- Hardware: CPU is the baseline
+
+## Learning philosophy
+
+Work in small steps that can be tested on their own. A finished step has working code, a real run or test, a short learning note, a simple data-flow diagram, and the command to run it. Later milestones wait until the current one is done.
+
+## Run the scaffold
 
 ```bash
 uv run pytest
-uv run voice-agent --llm echo
+uv run voice-agent
 ```
 
-See [PLAN.md](PLAN.md) for the step-by-step build plan.
+`voice-agent` prints that the Saylo scaffold is ready. It does not transcribe yet.
+
+Learning writeups are added under [docs/learning/](docs/learning/) after each step is tested. None are written yet.
+
+To prepare the next step in Cursor, run `/start-milestone`.

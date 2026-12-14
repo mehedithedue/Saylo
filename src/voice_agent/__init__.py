@@ -1,3 +1,3 @@
-"""Local streaming voice-agent harness."""
+"""Saylo, a local-first voice assistant."""
 
 __version__ = "0.1.0"

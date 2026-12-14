@@ -2,7 +2,7 @@
 
 
 def main() -> int:
-    print("voice-agent-harness scaffold is ready. Follow PLAN.md step by step.")
+    print("Saylo scaffold is ready. Follow PLAN.md step by step.")
     return 0
 
 
