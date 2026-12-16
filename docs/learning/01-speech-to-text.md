@@ -2,7 +2,13 @@
 
 ## What We Built
 
-Milestone 1, Step 1 turns an existing WAV file into text with Parakeet on CPU. The command takes paths to the recording and the model.
+Saylo has two speech-to-text commands. `transcribe` reads an existing WAV. `listen` captures one short utterance using the Linux desktop audio input. Both pass mono 16 kHz float32 samples to the same Parakeet function on CPU.
+
+| Check | Evidence |
+| --- | --- |
+| WAV → transcript | A generated stereo 44.1 kHz WAV produced `Turn on the kitchen light`, including in the user's terminal. |
+| Audio input → transcript | The same phrase played through a virtual PipeWire input produced the expected transcript. |
+| Physical microphone → transcript | A five-second recording from the user's desktop terminal produced `Turn on the kitchen light` on CPU. |
 
 ## The Big Picture
 
@@ -78,6 +84,30 @@ The command exited successfully and stdout was `Turn on the kitchen light`. The 
 2. The PCM samples would still be spaced for the original rate. Interpreting them at the new rate changes the apparent duration and pitch.
 3. `transcribe_pcm`, once microphone samples are prepared as mono 16 kHz float32 PCM.
 
-## Next Step
+## Step 2: Microphone to text
 
-Capture one microphone utterance and pass its samples to the same transcriber. That will let us verify device capture separately from model inference.
+```text
+Microphone → FFmpeg → mono 16 kHz float32 PCM in memory → transcribe_pcm() → text
+```
+
+The `listen` command records one fixed-duration utterance. On Linux, FFmpeg opens the PulseAudio input and converts the capture to the sample format Parakeet expects. Instead of writing a WAV, FFmpeg sends raw samples back through its output pipe. Saylo calls the same `transcribe_pcm()` function used in Step 1. The model never needs to know where the sound came from. [FFmpeg audio input documentation](https://ffmpeg.org/ffmpeg-devices.html#pulse)
+
+Use the same `MODEL_PATH` from the WAV example. From your desktop terminal, start the command and say “Turn on the kitchen light” after the prompt.
+
+```bash
+uv run --locked voice-agent listen --seconds 5 --model "$MODEL_PATH"
+```
+
+The expected result is `Turn on the kitchen light` in the terminal. Saylo uses the default input. If you need another one, get its name with `pactl list short sources` and pass it with `--source`. Prefer a microphone input for a spoken test. A source ending in `.monitor` captures the output sent to the corresponding speaker or virtual sink.
+
+**Virtual input check.** The local integration check played `tmp/saylo-step1.wav` into a temporary virtual PipeWire sink. Saylo ran `voice-agent listen --seconds 5 --source "$sink.monitor" --model "$MODEL_PATH"` and printed `Turn on the kitchen light` using the cached model on CPU. The virtual sink was removed after the check.
+
+**Physical microphone check.** The user ran the five-second `listen` command above with the default desktop input and spoke “Turn on the kitchen light.” Saylo printed `Turn on the kitchen light`. The runtime reported `parakeet: using cpu backend (strict)`.
+
+### Where the code lives
+
+[`cli.py`](../../src/voice_agent/cli.py) reads the duration and source, shows the recording prompt, and prints the transcript. [`microphone.py`](../../src/voice_agent/microphone.py) opens the input through FFmpeg and turns its output bytes into a float32 array. [`stt.py`](../../src/voice_agent/stt.py) runs the same inference function for both input paths.
+
+### Next milestone
+
+The first Kokoro experiment will take a sentence, send it to the existing local HTTP server, and save the returned speech as a WAV under `tmp/`. The test will check that the file opens and contains the sentence. This verifies text-to-speech on its own before the two halves are connected.

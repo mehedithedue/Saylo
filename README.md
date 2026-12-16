@@ -16,7 +16,7 @@ Saylo is the assistant, and it is also a learning project. Each step should make
 
 ## Current scope
 
-Milestone 1, Step 1 is complete. Saylo transcribes a WAV file locally with Parakeet on CPU. The next step is microphone input. Progress is in [docs/learning/progress.md](docs/learning/progress.md).
+Saylo transcribes WAV files and Linux microphone recordings locally with Parakeet on CPU. It can also turn typed text into a WAV through the local Kokoro server. The next milestone adds an LLM that takes and returns text. Progress is in [docs/learning/progress.md](docs/learning/progress.md).
 
 ## Technology preferences
 
@@ -40,6 +40,26 @@ uv run --locked python -m pytest
 Pass the path to your existing Parakeet GGUF. The [speech-to-text walkthrough](docs/learning/01-speech-to-text.md) shows how to reproduce the tested run.
 
 Generated audio and other project scratch files belong in `tmp/`, which is ignored by Git. Run tests from the project root. Pytest recreates `tmp/pytest/` on each run.
+
+## Transcribe from your microphone on Linux
+
+Run this in your desktop terminal with FFmpeg and a PulseAudio-compatible audio server, such as PipeWire with its PulseAudio service. Speak after the prompt. The capture stays in memory.
+
+```bash
+uv run --locked voice-agent listen --seconds 5 --model "/path/to/parakeet-unified-en-0.6b-Q8_0.gguf"
+```
+
+To use a different input, list the available sources with `pactl list short sources` and pass its source name with `--source`.
+
+## Turn text into speech with Kokoro
+
+With your local Kokoro HTTP server running on port 8880, run this from the Saylo project root:
+
+```bash
+uv run --locked voice-agent speak "The kitchen light is on."
+```
+
+Open `tmp/saylo-speech.wav` to hear the result. Use `--server` for a different URL or `--output` for a different WAV path. See [the text-to-speech walkthrough](docs/learning/02-text-to-speech.md).
 
 ## Cursor learning commands
 
