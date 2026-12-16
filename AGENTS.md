@@ -27,11 +27,22 @@ The product name is Saylo. The Python package is still `voice_agent`, and the cu
 ## Where the instructions live
 
 - Mentor skill: `.cursor/skills/voice-learning/SKILL.md`
+- Codex mentor skill: `$saylo-voice-learning`. Use it for milestone work and the same explain, verify, document, and audit requests.
 - Always-on rule: `.cursor/rules/learning-journey.mdc`
-- Slash command: `/start-milestone` (`.cursor/skills/start-milestone/SKILL.md`)
+- Python edit rule: `.cursor/rules/python-scaffold.mdc`
+- Agentic map: `.cursor/README.md`
 - Progress tracker: `docs/learning/progress.md`
 - Learning writeups: `docs/learning/` — create each file only after that step has been tested
 - Short concept notes: `docs/learning-notes.md`
+
+### Slash commands
+
+| Command | Purpose |
+|---------|---------|
+| `/start-milestone` | Explain the next step, then stop before code |
+| `/test-step` | Run and report verification for the current step |
+| `/document-step` | Write the learning doc after a successful run |
+| `/check-progress` | Audit tracker vs real files |
 
 ## Guardrails
 

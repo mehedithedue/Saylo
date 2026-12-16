@@ -819,9 +819,9 @@ A clean install on Linux, Windows and macOS should be able to:
 
 ---
 
-## 16. Implementation order: what to do now
+## 16. Portable release work
 
-Do not start with full-duplex call-centre behavior. The next concrete work should be:
+For the current learning step, follow [the learning tracker](docs/learning/progress.md). It starts with a CPU WAV-to-text experiment and builds up to a working voice loop. The portable release brings together these pieces:
 
 1. Add `platformdirs`, configuration and a `doctor` command.
 2. Implement the model catalogue and local registration format.
@@ -831,7 +831,7 @@ Do not start with full-duplex call-centre behavior. The next concrete work shoul
 6. Build a push-to-talk browser UI and a simple Parakeet-to-Kokoro echo loop.
 7. Add model downloads and clean-machine setup before implementing advanced barge-in.
 
-This order proves the reusable foundation first. The streaming voice-agent experience then sits on top of providers and model management that are already portable.
+Use the tested learning steps to inform the runtime and model management needed for the portable release.
 
 ---
 

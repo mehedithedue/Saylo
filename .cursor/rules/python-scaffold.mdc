@@ -1,0 +1,14 @@
+---
+description: Keep Saylo Python changes small and milestone-scoped
+globs: src/**/*.py,tests/**/*.py,pyproject.toml
+alwaysApply: false
+---
+
+# Python changes in Saylo
+
+- Implement only the approved learning step. No provider catalogues, FastAPI, VAD, or UI early.
+- Prefer a few readable functions over new packages, layers, or interfaces.
+- Keep machine-specific paths in CLI args, env vars, or ignored local config. Never commit `/home/...`.
+- Parakeet expects mono 16 kHz float32 PCM. Convert WAV before calling the model.
+- Add a test when it protects real behavior. Label real-model checks separately from unit tests.
+- Package name stays `voice_agent`; CLI stays `voice-agent`.

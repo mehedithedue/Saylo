@@ -1,14 +1,14 @@
 # Saylo progress
 
-Current step: Milestone 1, Step 1 — WAV file to text
-Status: not started
+Next step: Milestone 1, Step 2 — microphone to text
+Status: awaiting approval
 
-The learning workflow files exist. Application code is still the scaffold. Do not start Step 1 until the user approves that experiment.
+Step 1 passed a CPU run using a stereo 44.1 kHz WAV and the cached Parakeet model. See [the learning writeup](01-speech-to-text.md).
 
 ## Checklist
 
 - [ ] Milestone 1 — Speech-to-text
-  - [ ] Step 1: existing WAV → Parakeet → printed text. Document `docs/learning/01-speech-to-text.md` before Step 2.
+  - [x] Step 1: existing WAV → Parakeet → printed text.
   - [ ] Step 2: command or button → microphone → the same transcribe function → text on screen. Extend `01-speech-to-text.md`.
 - [ ] Milestone 2 — Text-to-speech (`docs/learning/02-text-to-speech.md`)
 - [ ] Milestone 3 — LLM integration (`docs/learning/03-llm-integration.md`)
@@ -21,10 +21,9 @@ The learning workflow files exist. Application code is still the scaffold. Do no
 
 ## Machine notes
 
-Checked 2026-12-13. Verify again before coding.
+Checked 2026-12-13 (re-verified same day). Verify again before coding.
 
-- Python 3.12 and `uv` are installed. The project venv has the scaffold and pytest. `transcribe-cpp` is not installed in that venv yet.
-- PyPI has `transcribe-cpp` 0.6.0 and a Linux x86_64 native wheel. Import name: `transcribe_cpp`.
-- A Parakeet GGUF is already in the local Hugging Face cache: `parakeet-unified-en-0.6b-Q8_0.gguf` (about 698 MiB) from `handy-computer/parakeet-unified-en-0.6b-gguf`. Pass that path in; do not hard-code it.
-- Kokoro model files are on disk. Nothing was listening on `http://127.0.0.1:8880`. That belongs to Milestone 2.
-- This machine has an NVIDIA T500. The first run still uses CPU.
+- Step 1 verified on Python 3.12 with `transcribe-cpp` 0.6.0 and its matching native package. Import name: `transcribe_cpp`. The locked test suite passed.
+- Parakeet GGUF is in the Hugging Face cache under `handy-computer/parakeet-unified-en-0.6b-gguf` (`parakeet-unified-en-0.6b-Q8_0.gguf`, ~698 MiB). Pass that path in; do not hard-code it.
+- Kokoro ONNX + voices exist under `~/.local/share/kokoro-reader/models/onnx/`. Nothing listening on `http://127.0.0.1:8880`. Milestone 2.
+- This machine has an NVIDIA T500. First STT run still uses CPU.

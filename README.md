@@ -16,9 +16,7 @@ Saylo is the assistant, and it is also a learning project. Each step should make
 
 ## Current scope
 
-Milestone 1, Step 1 is not started. A WAV file will go in, and Parakeet will print the words. The microphone is Step 2, after that.
-
-The program does not transcribe, talk, or call an LLM yet. Progress is in [docs/learning/progress.md](docs/learning/progress.md).
+Milestone 1, Step 1 is complete. Saylo transcribes a WAV file locally with Parakeet on CPU. The next step is microphone input. Progress is in [docs/learning/progress.md](docs/learning/progress.md).
 
 ## Technology preferences
 
@@ -32,15 +30,22 @@ The program does not transcribe, talk, or call an LLM yet. Progress is in [docs/
 
 Work in small steps that can be tested on their own. A finished step has working code, a real run or test, a short learning note, a simple data-flow diagram, and the command to run it. Later milestones wait until the current one is done.
 
-## Run the scaffold
+## Transcribe a WAV file
 
 ```bash
-uv run pytest
-uv run voice-agent
+uv run --locked voice-agent transcribe sample.wav --model "/path/to/parakeet-unified-en-0.6b-Q8_0.gguf"
+uv run --locked python -m pytest
 ```
 
-`voice-agent` prints that the Saylo scaffold is ready. It does not transcribe yet.
+Pass the path to your existing Parakeet GGUF. The [speech-to-text walkthrough](docs/learning/01-speech-to-text.md) shows how to reproduce the tested run.
 
-Learning writeups are added under [docs/learning/](docs/learning/) after each step is tested. None are written yet.
+## Cursor learning commands
 
-To prepare the next step in Cursor, run `/start-milestone`.
+| Command | Purpose |
+|---------|---------|
+| `/start-milestone` | Explain the next step, then stop before code |
+| `/test-step` | Run and report verification for the current step |
+| `/document-step` | Write the learning doc after a successful run |
+| `/check-progress` | Audit tracker vs real files |
+
+Details: [`.cursor/README.md`](.cursor/README.md).
