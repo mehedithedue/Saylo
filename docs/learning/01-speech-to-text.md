@@ -37,17 +37,18 @@ flowchart LR
 
 ## Real Example
 
-The CPU smoke test used a generated clip of “Turn on the kitchen light” at 44.1 kHz with two channels. This tested both conversion operations on the way to a real transcript. FFmpeg with the Flite filter was used only to make the test input.
+The CPU smoke test used a generated clip of “Turn on the kitchen light” at 44.1 kHz with two channels. This tested both conversion operations on the way to a real transcript. FFmpeg with the Flite filter was used only to make the test input. Run these commands from the repository root to put the clip in Saylo's ignored `tmp/` folder.
 
 ```bash
+mkdir -p tmp
 ffmpeg -hide_banner -loglevel error -y -f lavfi \
   -i "flite=text='Turn on the kitchen light.':voice=slt" \
-  -ar 44100 -ac 2 /tmp/saylo-step1.wav
+  -ar 44100 -ac 2 tmp/saylo-step1.wav
 
 MODEL_PATH="$(find "$HOME/.cache/huggingface/hub/models--handy-computer--parakeet-unified-en-0.6b-gguf/snapshots" \
   -name parakeet-unified-en-0.6b-Q8_0.gguf -print -quit)"
 env -u TRANSCRIBE_LIBRARY uv run --offline --locked voice-agent \
-  transcribe /tmp/saylo-step1.wav --model "$MODEL_PATH"
+  transcribe tmp/saylo-step1.wav --model "$MODEL_PATH"
 ```
 
 The command exited successfully and stdout was `Turn on the kitchen light`. The runtime reported strict CPU mode. The offline command assumes a synced environment and a cached model. The two local pytest tests, including the stereo downmix and resample check, passed independently.

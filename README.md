@@ -39,6 +39,8 @@ uv run --locked python -m pytest
 
 Pass the path to your existing Parakeet GGUF. The [speech-to-text walkthrough](docs/learning/01-speech-to-text.md) shows how to reproduce the tested run.
 
+Generated audio and other project scratch files belong in `tmp/`, which is ignored by Git. Run tests from the project root. Pytest recreates `tmp/pytest/` on each run.
+
 ## Cursor learning commands
 
 | Command | Purpose |
