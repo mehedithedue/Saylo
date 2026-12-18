@@ -1,7 +1,8 @@
-"""Request speech from Kokoro and wrap the PCM response in a WAV file."""
+"""Request speech from a Kokoro-compatible TTS server and save it as a WAV file."""
 
 from http.client import HTTPException
 import json
+import os
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -9,6 +10,21 @@ import wave
 
 SAMPLE_RATE = 24_000
 SAMPLE_WIDTH = 2
+DEFAULT_URL = "http://127.0.0.1:8880"
+DEFAULT_VOICE = "af_heart"
+
+
+def tts_settings(server: str | None = None, voice: str | None = None) -> tuple[str, str]:
+    """Server URL and voice: flags, else SAYLO_TTS_URL / SAYLO_TTS_VOICE, else Kokoro defaults.
+
+    The server must speak Kokoro's API (kokoro-reader or Kokoro-FastAPI): POST
+    /v1/audio/speech returning mono 24 kHz 16-bit PCM. Another TTS engine would
+    need its own function next to synthesize_wav.
+    """
+    return (
+        server or os.environ.get("SAYLO_TTS_URL") or DEFAULT_URL,
+        voice or os.environ.get("SAYLO_TTS_VOICE") or DEFAULT_VOICE,
+    )
 
 
 def synthesize_wav(text: str, output: Path, server: str, voice: str) -> None:

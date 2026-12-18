@@ -1,0 +1,26 @@
+# Speech-to-text models that `voice-agent models download` can install.
+# Quote IDs that contain dots: [stt."some-model-0.6b"].
+#
+# Only list models that have been tested with Saylo. Values come from the
+# model's Hugging Face page (revision = the commit to pin, sha256 = the file's
+# LFS hash); never guess them.
+#
+# `runtime` names the engine that loads the file. Today Saylo has one engine,
+# "transcribe-cpp", which also understands other GGUF model families (Whisper,
+# Moonshine, …). Supporting one of those later means testing it and adding an
+# entry here. A model that needs a different engine also needs that engine
+# added to stt.py.
+
+default_stt = "parakeet-unified-en-0.6b"
+
+[stt."parakeet-unified-en-0.6b"]
+name = "Parakeet Unified English 0.6B (Q8_0)"
+runtime = "transcribe-cpp"
+languages = ["en"]
+repo_id = "handy-computer/parakeet-unified-en-0.6b-gguf"
+filename = "parakeet-unified-en-0.6b-Q8_0.gguf"
+revision = "843b1b175ace04f5a89d379c79e2518c0d065b25"
+sha256 = "4b50b6dd862bf6e346929aaf4f5eaacec003bfa3f56462d6c874b41ef2f38795"
+size_mib = 697
+license = "NVIDIA Open Model License"
+license_url = "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/"
