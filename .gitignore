@@ -13,3 +13,15 @@ build/
 *.pcm
 *.gguf
 *.onnx
+!.env.example
+
+# Agent skills: Saylo's own skills (saylo-*) are committed. Third-party skills
+# are dependencies pinned in skills-lock.json; restore them with
+#   npx skills install
+.agents/skills/*
+!.agents/skills/saylo-*/
+.claude/skills/*
+!.claude/skills/saylo-*
+
+# Personal notes that must not be published
+*.local.md

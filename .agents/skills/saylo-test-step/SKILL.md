@@ -1,8 +1,8 @@
 ---
-name: test-step
+name: saylo-test-step
 description: >-
   Run and report real tests for the current Saylo learning step. Use when the
-  user runs /test-step, asks to verify a milestone, or wants proof that the
+  user runs /saylo-test-step, asks to verify a milestone, or wants proof that the
   current step works.
 disable-model-invocation: true
 ---
@@ -13,7 +13,7 @@ This command runs Step C of the learning cycle. It does not implement new featur
 
 ## Read first
 
-1. `.cursor/skills/voice-learning/SKILL.md`
+1. `.agents/skills/saylo-voice-learning/SKILL.md`
 2. `docs/learning/progress.md`
 3. The source and tests for the current unchecked step
 
@@ -38,4 +38,4 @@ If you cannot run a check, say exactly what the user should run and what they sh
 
 ## Stop
 
-Do not start the next step. Do not write the learning doc unless the user also asks for `/document-step` or closeout.
+Do not start the next step. Do not write the learning doc unless the user also asks for `/saylo-document-step` or closeout.

@@ -1,8 +1,8 @@
 ---
-name: check-progress
+name: saylo-check-progress
 description: >-
   Audit Saylo progress against the real repository. Use when the user runs
-  /check-progress, asks what is done, what is next, or whether docs match code.
+  /saylo-check-progress, asks what is done, what is next, or whether docs match code.
 disable-model-invocation: true
 ---
 

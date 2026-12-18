@@ -1,25 +1,10 @@
 # Cursor setup for Saylo
 
-This folder is part of the learning and showcase surface: how the project teaches an agent to work in small, testable steps.
-
-## Always-on
+Cursor reads the shared instructions in [`../AGENTS.md`](../AGENTS.md) and the shared skills in [`../.agents/skills/`](../.agents/skills/), the same files every other agent uses. This folder holds only what is Cursor-specific:
 
 | File | Role |
 |------|------|
-| `rules/learning-journey.mdc` | One approved step at a time |
-| `rules/python-scaffold.mdc` | Small Python changes when editing app/tests |
+| `rules/learning-journey.mdc` | Always-on: one approved step at a time |
+| `rules/python-scaffold.mdc` | Applies when editing `src/`, `tests/`, or `pyproject.toml` |
 
-## Skills (slash commands)
-
-| Command | Skill | When to use |
-|---------|-------|-------------|
-| `/start-milestone` | `skills/start-milestone` | Explain the next step, then stop |
-| `/test-step` | `skills/test-step` | Run and report real verification |
-| `/document-step` | `skills/document-step` | Write learning docs after a successful run |
-| `/check-progress` | `skills/check-progress` | Audit tracker vs repository |
-
-## Auto-invoked mentor skill
-
-`skills/voice-learning` loads when the agent is explaining, implementing, testing, or documenting a milestone. It owns the explain → implement → test → document cycle.
-
-Root instructions for any agent: `../AGENTS.md`. Architecture reference (later): `../PLAN.md`. What to build now: `../docs/learning/progress.md`.
+Saylo's skill commands (`/saylo-start-milestone`, `/saylo-test-step`, `/saylo-document-step`, `/saylo-check-progress`) and the mentor skill `saylo-voice-learning` live in `.agents/skills/`.

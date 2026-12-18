@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Saylo learning journey
 
-Work from `docs/learning/progress.md`. Read `.cursor/skills/voice-learning/SKILL.md` before explaining or changing a milestone.
+Work from `docs/learning/progress.md`. Read `.agents/skills/saylo-voice-learning/SKILL.md` before explaining or changing a milestone.
 
 - One small step at a time. Milestone 1 Step 1 is a WAV file in and text out. The microphone is Step 2, after Step 1 is tested, documented, and approved.
 - Explain the step, show one diagram and one example, then wait. Do not edit code until the user approves.

@@ -1,8 +1,8 @@
 ---
-name: document-step
+name: saylo-document-step
 description: >-
   Write or update the Saylo learning document for a step that already ran.
-  Use when the user runs /document-step, asks for the milestone writeup, or
+  Use when the user runs /saylo-document-step, asks for the milestone writeup, or
   wants closeout docs after a successful test.
 disable-model-invocation: true
 ---
@@ -13,7 +13,7 @@ This command runs Step D of the learning cycle. Only document behavior that was 
 
 ## Read first
 
-1. `.cursor/skills/voice-learning/SKILL.md`
+1. `.agents/skills/saylo-voice-learning/SKILL.md`
 2. `docs/learning/progress.md`
 3. The files and commands used in the tested step
 

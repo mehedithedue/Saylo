@@ -6,9 +6,10 @@ alwaysApply: false
 
 # Python changes in Saylo
 
-- Implement only the approved learning step. No provider catalogues, FastAPI, VAD, or UI early.
+- Implement only the approved learning step. No plugin systems, FastAPI, VAD, or UI early. The model catalogue lists tested models only.
 - Prefer a few readable functions over new packages, layers, or interfaces.
 - Keep machine-specific paths in CLI args, env vars, or ignored local config. Never commit `/home/...`.
-- Parakeet expects mono 16 kHz float32 PCM. Convert WAV before calling the model.
+- `transcribe-cpp` expects mono 16 kHz float32 PCM. Convert WAV before calling the model.
+- Models, servers, and LLMs come from settings (`SAYLO_*` env vars or flags), never hard-coded. CPU must keep working without a GPU.
 - Add a test when it protects real behavior. Label real-model checks separately from unit tests.
 - Package name stays `voice_agent`; CLI stays `voice-agent`.

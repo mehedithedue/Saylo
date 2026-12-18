@@ -1,5 +1,5 @@
 ---
-name: voice-learning
+name: saylo-voice-learning
 description: >-
   Pair-programs Saylo, a local-first voice assistant, as a mentor for an
   experienced web developer who is learning audio, speech-to-text, LLMs,
@@ -22,8 +22,9 @@ Build Saylo, a local-first modular voice assistant:
 Microphone → STT → LLM → TTS → Speaker
 ```
 
-- STT: Parakeet, through the `transcribe-cpp` Python package (`transcribe_cpp`). CPU is the baseline. Do not point `TRANSCRIBE_LIBRARY` at Handy's `libtranscribe.so` for the normal path.
-- TTS: the existing Kokoro HTTP server. Do not edit `~/projects/read-me-kokoro`.
+- Runs on any computer: CPU is the baseline, a GPU is an opt-in speed-up (`SAYLO_STT_BACKEND`). Saylo is open source, so nothing may depend on one developer's machine.
+- STT: any model `transcribe-cpp` can load (Parakeet is the default; Whisper and others are possible later), chosen with `SAYLO_STT_MODEL` as a catalogue ID or a file path. Do not point `TRANSCRIBE_LIBRARY` at another app's bundled library.
+- TTS: a Kokoro-compatible HTTP server chosen with `SAYLO_TTS_URL`. Do not modify the separate Kokoro server project.
 - LLM: one working provider first. Keep the provider configurable. An echo backend is fine for tests.
 - Do not assume a GPU. Do not add PyTorch.
 
@@ -61,7 +62,7 @@ If the user asks a question, answer it before any implementation. If they sugges
 - Reuse a working function. Step 2 must call the Step 1 transcribe function.
 - Verify a package's real API before calling it. Do not invent function names, config keys, or model abilities.
 - Keep machine-specific paths in arguments, environment variables, or local ignored config. Do not commit a `/home/...` path.
-- Parakeet's Python API expects mono 16 kHz float32 PCM. It does not decode a WAV container or resample. Convert before the call.
+- `transcribe-cpp` expects mono 16 kHz float32 PCM. It does not decode a WAV container or resample. Convert before the call.
 - For microphone audio, pass PCM in memory when that is practical. A temporary recording is allowed for Step 2. Do not commit audio files.
 - Leave unrelated files alone.
 
