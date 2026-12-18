@@ -1,7 +1,7 @@
 # Saylo progress
 
 Next milestone: Milestone 4 — Complete voice loop
-Status: in progress
+Status: planned, awaiting approval; no code yet. See the [proposal](../work-log.md#2026-12-18--milestone-4-planned-complete-voice-loop-no-code-yet).
 
 Milestone 3 is complete. `voice-agent ask` streams a real reply from Gemini through Pydantic AI; see [the LLM writeup](03-llm-integration.md).
 
@@ -20,7 +20,7 @@ Milestone 1 is complete. A stereo 44.1 kHz WAV and a five-second physical microp
 - [ ] Milestone 6 — Conversation behavior (`docs/learning/06-conversation-behavior.md`)
 - [ ] Milestone 7 — Future expansion (`docs/learning/07-future-expansion.md`)
 
-The project map is [00-project-overview.md](00-project-overview.md). Session-by-session decisions are in [../work-log.md](../work-log.md); review checklists in [../reviewer-guide.md](../reviewer-guide.md).
+Start learning from the [learning path](README.md). The project map is [00-project-overview.md](00-project-overview.md). Session-by-session decisions are in [../work-log.md](../work-log.md); review checklists in [../reviewer-guide.md](../reviewer-guide.md).
 
 ## Notes
 

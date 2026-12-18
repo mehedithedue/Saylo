@@ -41,7 +41,7 @@ flowchart LR
 
 ## Understanding the Code
 
-[`read_wav`](../../src/voice_agent/stt.py) handles the file format and audio preparation. [`transcribe_pcm`](../../src/voice_agent/stt.py) starts from already-prepared samples. It opens a model with `backend="cpu"`, opens a session, and returns `session.run(pcm).text`. The context managers release the session and model when the call exits. Keeping the file decoder separate lets the microphone step reuse the inference function with samples held in memory. [Binding documentation](https://pypi.org/project/transcribe-cpp/0.6.0/)
+[`read_wav`](../../src/voice_agent/stt.py) handles the file format and audio preparation. [`transcribe_pcm`](../../src/voice_agent/stt.py) starts from already-prepared samples. It opens a model on the chosen compute backend (`backend`, which was fixed to `"cpu"` in this step and is now a setting that still defaults to `"cpu"`), opens a session, and returns `session.run(pcm).text`. The context managers release the session and model when the call exits. Keeping the file decoder separate lets the microphone step reuse the inference function with samples held in memory. [Binding documentation](https://pypi.org/project/transcribe-cpp/0.6.0/)
 
 ## Real Example
 

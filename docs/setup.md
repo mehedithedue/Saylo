@@ -37,7 +37,7 @@ Parakeet Unified English 0.6B (Q8_0)
 Download it into the Hugging Face cache? [y/N]
 ```
 
-The file goes into the shared Hugging Face cache (`~/.cache/huggingface/hub` on Linux and macOS, under your user folder on Windows). If another app already downloaded the same file there, Handy for example, Saylo reuses it instead of downloading it again. After downloading, Saylo checks the file's SHA-256 hash.
+The file goes into the shared Hugging Face cache (by default `~/.cache/huggingface/hub`, which is `C:\Users\<you>\.cache\huggingface\hub` on Windows; `HF_HOME` or `HF_HUB_CACHE` move it). If another app already downloaded the same file there, Handy for example, Saylo reuses it instead of downloading it again. After downloading, Saylo checks the file's SHA-256 hash.
 
 **Your own model:** point Saylo at the file, and it is used where it is, never copied:
 
@@ -102,4 +102,4 @@ A command-line flag (`--model`, `--backend`, `--server`, `--voice`, `--llm`) alw
 | `Model file does not exist` | Check the path in `--model` / `SAYLO_STT_MODEL` |
 | `Could not reach Kokoro at …` | Start the TTS server, or fix `SAYLO_TTS_URL` |
 | `Set the GOOGLE_API_KEY environment variable…` | Add the key to `.env` and run with `--env-file .env` |
-| `Unknown STT backend` | Use one of `cpu`, `auto`, `vulkan`, `metal`, `cuda`, `rocm`, `cpu_accel` |
+| `Unknown STT backend` | Use one of `cpu`, `auto`, `vulkan`, `metal`, `cuda`, `rocm` |

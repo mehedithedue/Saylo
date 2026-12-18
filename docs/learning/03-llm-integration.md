@@ -49,7 +49,7 @@ typed text ─► stream_reply() ─► Pydantic AI Agent ─► provider SDK (g
 
 ## Understanding the Code
 
-[`llm.py`](../../src/voice_agent/llm.py) is about 60 lines. The heart is:
+[`llm.py`](../../src/voice_agent/llm.py) is about 60 lines. The heart is (type hints removed for reading):
 
 ```python
 def stream_reply(user_text, model=None, timeout=60.0):
@@ -68,7 +68,7 @@ def stream_reply(user_text, model=None, timeout=60.0):
 - `debounce_by=None` passes each piece through immediately. The default groups pieces for 0.1 s, which adds latency we don't want for voice.
 - `timeout` bounds the *whole* run, including the time spent consuming the stream.
 
-The offline echo model is a Pydantic AI `FunctionModel`:
+The offline echo model is a Pydantic AI `FunctionModel` (simplified):
 
 ```python
 async def _echo_stream(messages, info):
@@ -121,7 +121,7 @@ Missing key, a clear message from Pydantic AI:
 voice-agent: Set the `GOOGLE_API_KEY` environment variable or pass it via `GoogleProvider(api_key=...)` to use the Gemini API. …
 ```
 
-Offline: `uv run --locked voice-agent ask "turn on the kitchen light"` prints `You said: turn on the kitchen light`. Tests: `14 passed`.
+Offline: `uv run --locked voice-agent ask "turn on the kitchen light"` prints `You said: turn on the kitchen light`. Tests: `14 passed` at the time (22 after the models-and-hardware step).
 
 ## What Could Go Wrong?
 

@@ -62,7 +62,7 @@ Copy [`.env.example`](.env.example) to `.env` and run commands with `uv run --en
 
 - [docs/setup.md](docs/setup.md): install, settings, hardware, troubleshooting
 - [docs/architecture.md](docs/architecture.md): how models are chosen, and how to add Whisper, another engine, or a provider
-- [docs/learning/](docs/learning/): step-by-step learning writeups ([project overview](docs/learning/00-project-overview.md))
+- [docs/learning/](docs/learning/README.md): the learning path, step-by-step writeups in reading order
 - [docs/reviewer-guide.md](docs/reviewer-guide.md): what to check when reviewing changes
 - [docs/work-log.md](docs/work-log.md): decisions and why they were made
 

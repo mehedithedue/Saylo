@@ -4,6 +4,67 @@ An engineering log of each working session: the starting state, the decisions, w
 
 ---
 
+## 2026-12-18 — Milestone 4 planned: complete voice loop (no code yet)
+
+### Starting state
+
+| Check | Result |
+|---|---|
+| `pytest` | 22 passed |
+| Default Parakeet model | Downloaded |
+| Kokoro server on `127.0.0.1:8880` | Not responding. It must be running for the real end-to-end test. |
+| Playback tools on the development machine | `ffplay` present, PortAudio library absent |
+
+### Proposed, awaiting approval
+
+`voice-agent talk` runs one turn by joining the existing functions:
+
+```text
+record_pcm → transcribe_pcm → stream_reply → synthesize_wav → play_wav
+```
+
+| Question | Proposal | Reason |
+|---|---|---|
+| How to play audio? | `ffplay` | Usually ships with FFmpeg, which the microphone already needs. `sounddevice` needs the PortAudio library, and `PLAN.md` plans browser audio for the main app. |
+| When does speech start? | After the full reply | Smallest working loop. Print the time per stage so the delay is visible. Sentence-by-sentence speech waits for Milestone 6. |
+| Nothing recognized? | Stop before calling the LLM | There is nothing to answer. |
+| TTS unavailable? | Show the written reply, then the error | The answer is not lost. |
+
+Files expected to change: `playback.py` (new), `cli.py`, `tests/test_cli.py`. No new Python dependencies. History, VAD, barge-in, and a UI are out of scope.
+
+---
+
+## 2026-12-18 — Documentation check against code and real runs
+
+### Method
+
+- Git order: every doc was last changed after the code it describes (nothing stale by history).
+- Every code line quoted in the learning and architecture docs was compared with the source. Differences were only simplifications (type hints removed, wrapped strings). These are now labelled "simplified".
+- Every default in the README, AGENTS.md, setup.md, and .env.example was compared with the code's real defaults. All match.
+- Documented commands were re-run for real.
+
+### Verified by running
+
+| Claim | Result |
+|---|---|
+| M1 writeup example (Flite WAV → transcribe, exact command) | `Turn on the kitchen light`, also with no `--model` |
+| setup.md sample output of `models download` | Identical, reproduced with an empty cache in an emulated terminal, answered "n", nothing downloaded |
+| Fresh machine without the model | `Model '…' is not downloaded yet (697 MiB). Run: voice-agent models download …` |
+| `SAYLO_TTS_URL` / `SAYLO_TTS_VOICE` (new, previously unexercised) | Kokoro spoke with `bf_emma` from settings alone. 54 voices at `/v1/audio/voices`. |
+| TTS troubleshooting rows | Wrong voice → `HTTP 400`. No server → `Could not reach Kokoro at …` |
+| Pydantic AI prefixes listed in the LLM writeup | All 7 present in the installed library |
+| Default Hugging Face cache location | `~/.cache/huggingface/hub`, moved by `HF_HOME`/`HF_HUB_CACHE` (read from the library) |
+
+### Corrected
+
+- `01-speech-to-text.md` said `transcribe_pcm` uses `backend="cpu"`. It now explains the backend is a setting that defaults to CPU.
+- `cpu_accel` removed from user-facing tables. The engine accepts it, but its meaning isn't documented upstream, so it isn't recommended.
+- Test counts updated (22 now, with the count at the time kept). Windows cache path stated precisely. Architecture diagram box fixed.
+- Added an observed limitation: Parakeet transcribed "Saylo" as "Salo". Rare names can be misheard.
+- Added `docs/learning/README.md` with the reading order.
+
+---
+
 ## 2026-12-18 — Configurable models, any-hardware support, agent setup
 
 ### Why

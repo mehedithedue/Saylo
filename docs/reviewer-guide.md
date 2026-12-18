@@ -59,7 +59,7 @@ Dependencies: `numpy`, `scipy`, `soundfile`, `transcribe-cpp==0.6.0`, `pydantic-
 **Verify**
 
 ```bash
-uv run --locked python -m pytest                       # 14 passed, offline
+uv run --locked python -m pytest                       # 22 passed, offline (14 when M3 was verified)
 uv run --locked voice-agent ask "hello"                # echo: "You said: hello"
 uv run --env-file .env --locked voice-agent ask "In one sentence, what is speech-to-text?"
 ```

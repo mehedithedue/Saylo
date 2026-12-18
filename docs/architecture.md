@@ -9,9 +9,9 @@ Saylo is three replaceable parts joined by plain text. This page explains how ea
 ┌──────────────────┐  text  ┌──────────────────┐  text  ┌──────────────────┐
 │ STT              │ ─────► │ LLM              │ ─────► │ TTS              │
 │ models.py        │        │ llm.py           │        │ tts.py           │
-│  resolve model   │        │  Pydantic AI     │        │  Kokoro-compatible│
-│ stt.py           │        │  model string    │        │  HTTP server     │
-│  engine+backend  │        │                  │        │                  │
+│  resolve model   │        │  Pydantic AI     │        │  Kokoro-         │
+│ stt.py           │        │  model string    │        │  compatible HTTP │
+│  engine+backend  │        │                  │        │  server          │
 └──────────────────┘        └──────────────────┘        └──────────────────┘
 ```
 

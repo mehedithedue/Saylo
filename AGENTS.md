@@ -27,7 +27,7 @@ The product name is Saylo. The Python package is still `voice_agent`, and the co
 | Variable | Default | Meaning |
 |---|---|---|
 | `SAYLO_STT_MODEL` | `parakeet-unified-en-0.6b` | Catalogue ID or a path to a model file |
-| `SAYLO_STT_BACKEND` | `cpu` | `cpu`, `auto`, `vulkan`, `metal`, `cuda`, `rocm`, `cpu_accel` |
+| `SAYLO_STT_BACKEND` | `cpu` | `cpu`, `auto`, `vulkan`, `metal`, `cuda`, `rocm` |
 | `SAYLO_TTS_URL` | `http://127.0.0.1:8880` | Kokoro-compatible TTS server |
 | `SAYLO_TTS_VOICE` | `af_heart` | Voice ID on that server |
 | `SAYLO_LLM_MODEL` | `echo` | Pydantic AI model string, e.g. `google:…`, `openai:…`, `ollama:…` |
