@@ -1,5 +1,7 @@
 # Speech-to-text
 
+> **Update (configurable models):** `--model` is now optional. Without it, Saylo uses `SAYLO_STT_MODEL` or the catalogue default installed by `voice-agent models download`, and the CPU unless `--backend`/`SAYLO_STT_BACKEND` says otherwise. The commands below are the ones that actually ran at the time. See [models and hardware](models-and-hardware.md).
+
 ## What We Built
 
 Saylo has two speech-to-text commands. `transcribe` reads an existing WAV. `listen` captures one short utterance using the Linux desktop audio input. Both pass mono 16 kHz float32 samples to the same Parakeet function on CPU.

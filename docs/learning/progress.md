@@ -1,7 +1,9 @@
 # Saylo progress
 
-Next milestone: Milestone 3 — LLM integration
-Status: awaiting approval
+Next milestone: Milestone 4 — Complete voice loop
+Status: in progress
+
+Milestone 3 is complete. `voice-agent ask` streams a real reply from Gemini through Pydantic AI; see [the LLM writeup](03-llm-integration.md).
 
 Milestone 1 is complete. A stereo 44.1 kHz WAV and a five-second physical microphone recording both produced the expected transcript on CPU. See [the learning writeup](01-speech-to-text.md).
 
@@ -11,19 +13,16 @@ Milestone 1 is complete. A stereo 44.1 kHz WAV and a five-second physical microp
   - [x] Step 1: existing WAV → Parakeet → printed text.
   - [x] Step 2: command → microphone → the same transcribe function → text on screen. The [writeup](01-speech-to-text.md#step-2-microphone-to-text) records both input checks.
 - [x] Milestone 2 — Text-to-speech. Kokoro Lite generated a valid 24 kHz WAV on CPU, and Parakeet recognized the expected sentence. See [the learning writeup](02-text-to-speech.md).
-- [ ] Milestone 3 — LLM integration (`docs/learning/03-llm-integration.md`)
+- [x] Milestone 3 — LLM integration. Pydantic AI with a model string (`google:…`, `openai:…`, `ollama:…`) plus an offline `echo` model; verified with Gemini (`gemini-4-hydrogen`). See [the learning writeup](03-llm-integration.md).
+- [x] Foundation — configurable models and any-hardware support. STT model (catalogue ID or file), compute backend (CPU default), TTS server/voice and LLM all come from settings; `models list` / `models download` install the default. See [the writeup](models-and-hardware.md).
 - [ ] Milestone 4 — Complete voice loop (`docs/learning/04-complete-voice-loop.md`)
 - [ ] Milestone 5 — Minimal interface (`docs/learning/05-user-interface.md`)
 - [ ] Milestone 6 — Conversation behavior (`docs/learning/06-conversation-behavior.md`)
 - [ ] Milestone 7 — Future expansion (`docs/learning/07-future-expansion.md`)
 
-`docs/learning/00-project-overview.md` is written when the first tested step needs the project map, not before.
+The project map is [00-project-overview.md](00-project-overview.md). Session-by-session decisions are in [../work-log.md](../work-log.md); review checklists in [../reviewer-guide.md](../reviewer-guide.md).
 
-## Machine notes
+## Notes
 
-Checked 2026-12-13 (re-verified same day). Verify again before coding.
-
-- Step 1 verified on Python 3.12 with `transcribe-cpp` 0.6.0 and its matching native package. Import name: `transcribe_cpp`. The locked test suite passed.
-- Parakeet GGUF is in the Hugging Face cache under `handy-computer/parakeet-unified-en-0.6b-gguf` (`parakeet-unified-en-0.6b-Q8_0.gguf`, ~698 MiB). Pass that path in; do not hard-code it.
-- Kokoro ONNX and voices exist under `~/.local/share/kokoro-reader/models/onnx/`. Milestone 2 used a temporary Kokoro Lite 2.0.0 server on CPU with FP32 weights.
-- This machine has an NVIDIA T500. First STT run still uses CPU.
+- Saylo targets any computer: CPU is the baseline and a GPU is optional. See [setup](../setup.md) for requirements and [architecture](../architecture.md) for how models are chosen.
+- Keep notes about your own machine in `docs/learning/machine-notes.local.md` (gitignored), not here.

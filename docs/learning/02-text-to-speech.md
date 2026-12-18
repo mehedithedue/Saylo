@@ -1,5 +1,7 @@
 # Text-to-speech with Kokoro
 
+> **Update (configurable settings):** the server and voice can now come from `SAYLO_TTS_URL` and `SAYLO_TTS_VOICE` as well as `--server` / `--voice`. See [setup](../setup.md).
+
 ## What We Built
 
 `voice-agent speak` turns a typed sentence into a WAV. Saylo calls the existing Kokoro HTTP server, which runs the speech model.
